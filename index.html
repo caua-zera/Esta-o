@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validação da Estação Climática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo-section">
+        <h1>VALIDAÇÃO DA ESTAÇÃO CLIMÁTICA</h1>
+        <p class="subtitle">Comparação com Instrumentos de Referência</p>
+      </div>
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="btn-tab-dashboard" onclick="switchView('dashboard')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Painel Principal
+        </button>
+        <button class="tab-btn" id="btn-tab-spreadsheets" onclick="switchView('spreadsheets')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          Dados Planilha
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <main id="dashboard-view" class="view-content active">
+
+      <!-- Widgets Row -->
+      <section class="widgets-row">
+        <div class="widget-card">
+          <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </div>
+          <div class="widget-info">
+            <span class="widget-label">Período dos testes</span>
+            <span class="widget-value">Junho/2026</span>
+          </div>
+        </div>
+
+        <div class="widget-card">
+          <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31L4.75 19.3a2 2 0 0 0 1.8 2.7h10.9a2 2 0 0 0 1.8-2.7L14 9.31V2z"></path><line x1="8.5" y1="2" x2="15.5" y2="2"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg>
+          </div>
+          <div class="widget-info">
+            <span class="widget-label">Total de testes</span>
+            <span class="widget-value">7 conjuntos</span>
+          </div>
+        </div>
+
+        <div class="widget-card performance-widget">
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 36 36">
+              <path class="gauge-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="gauge-stroke" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <div class="gauge-text">85%</div>
+          </div>
+          <div class="widget-info">
+            <span class="performance-label">DESEMPENHO GERAL</span>
+            <span class="performance-status">BOM</span>
+            <span class="performance-desc">Desempenho satisfatório na maioria dos parâmetros avaliados.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Grid -->
+      <section class="dashboard-grid">
+
+        <!-- CARD 1: Temperatura BMP280 -->
+        <div class="card-flip-wrapper">
+          <div class="dashboard-card flippable" id="card-bmp280">
+            <div class="card-face card-front">
+              <div class="card-header">
+                <div>
+                  <h3>Temperatura BMP280 (°C)</h3>
+                  <p class="card-subtitle">19 amostras - comparativo BMP280 vs Anemômetro</p>
+                </div>
+                <div class="card-delta warning">
+                  <span class="delta-value">&Delta; -0.94 °C</span>
+                  <span class="delta-label">diferença entre médias</span>
+                </div>
+              </div>
+              <div class="card-charts-row">
+                <div class="chart-col-left">
+                  <div class="chart-title">LEITURAS</div>
+                  <div class="canvas-container"><canvas id="chart-line-bmp280"></canvas></div>
+                </div>
+                <div class="chart-col-right">
+                  <div class="chart-title">MÉDIA</div>
+                  <div class="canvas-container-bar"><canvas id="chart-bar-bmp280"></canvas></div>
+                </div>
+              </div>
+              <div class="flip-hint">&#8635; clique para ver análise</div>
+            </div>
+            <div class="card-face card-back">
+              <button class="flip-back-btn">&#8592; voltar</button>
+              <div class="card-back-content">
+                <h3>🌡️ Temperatura — Metodologia</h3>
+                <ul>
+                  <li>Nivelar a estação.</li>
+                  <li>Posicionar o equipamento de referência próximo aos sensores.</li>
+                  <li>Registrar as leituras do BMP388, DHT e do equipamento de referência a cada 30 s.</li>
+                  <li>Repetir até obter 10 medições.</li>
+                </ul>
+                <p class="card-back-obs"><strong>Obs.:</strong> O BMP388 pode apresentar valores acima da temperatura ambiente por medir o aquecimento do próprio sensor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: Temperatura DHT -->
+        <div class="card-flip-wrapper">
+          <div class="dashboard-card flippable" id="card-dht">
+            <div class="card-face card-front">
+              <div class="card-header">
+                <div>
+                  <h3>Temperatura DHT (°C)</h3>
+                  <p class="card-subtitle">19 amostras - comparativo DHT vs Anemômetro</p>
+                </div>
+                <div class="card-delta warning">
+                  <span class="delta-value">&Delta; -3.07 °C</span>
+                  <span class="delta-label">diferença entre médias</span>
+                </div>
+              </div>
+              <div class="card-charts-row">
+                <div class="chart-col-left">
+                  <div class="chart-title">LEITURAS</div>
+                  <div class="canvas-container"><canvas id="chart-line-dht"></canvas></div>
+                </div>
+                <div class="chart-col-right">
+                  <div class="chart-title">MÉDIA</div>
+                  <div class="canvas-container-bar"><canvas id="chart-bar-dht"></canvas></div>
+                </div>
+              </div>
+              <div class="flip-hint">&#8635; clique para ver análise</div>
+            </div>
+            <div class="card-face card-back">
+              <button class="flip-back-btn">&#8592; voltar</button>
+              <div class="card-back-content">
+                <h3>🌡️ Temperatura — Metodologia</h3>
+                <ul>
+                  <li>Nivelar a estação.</li>
+                  <li>Posicionar o equipamento de referência próximo aos sensores.</li>
+                  <li>Registrar as leituras do BMP388, DHT e do equipamento de referência a cada 30 s.</li>
+                  <li>Repetir até obter 10 medições.</li>
+                </ul>
+                <p class="card-back-obs"><strong>Obs.:</strong> O BMP388 pode apresentar valores acima da temperatura ambiente por medir o aquecimento do próprio sensor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Velocidade do Vento -->
+        <div class="card-flip-wrapper">
+          <div class="dashboard-card flippable" id="card-wind">
+            <div class="card-face card-front">
+              <div class="card-header">
+                <div>
+                  <h3>Velocidade do Vento (km/h)</h3>
+                  <p class="card-subtitle">13 amostras - comparativo Estação vs Anemômetro</p>
+                </div>
+                <div class="card-delta warning">
+                  <span class="delta-value">&Delta; -1.66 km/h</span>
+                  <span class="delta-label">diferença entre médias</span>
+                </div>
+              </div>
+              <div class="card-charts-row">
+                <div class="chart-col-left">
+                  <div class="chart-title">LEITURAS</div>
+                  <div class="canvas-container"><canvas id="chart-line-wind"></canvas></div>
+                </div>
+                <div class="chart-col-right">
+                  <div class="chart-title">MÉDIA</div>
+                  <div class="canvas-container-bar"><canvas id="chart-bar-wind"></canvas></div>
+                </div>
+              </div>
+              <div class="flip-hint">&#8635; clique para ver análise</div>
+            </div>
+            <div class="card-face card-back">
+              <button class="flip-back-btn">&#8592; voltar</button>
+              <div class="card-back-content">
+                <h3>🌬️ Velocidade do Vento — Metodologia</h3>
+                <ul>
+                  <li>Nivelar a estação em uma superfície plana.</li>
+                  <li>Posicionar o anemômetro de referência próximo às conchas da estação.</li>
+                  <li>Gerar um fluxo de ar constante com um ventilador ou secador.</li>
+                  <li>Registrar as leituras da estação e do equipamento de referência a cada 30 s.</li>
+                  <li>Repetir até completar 10 medições.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: Chuva -->
+        <div class="card-flip-wrapper">
+          <div class="dashboard-card flippable" id="card-rain">
+            <div class="card-face card-front">
+              <div class="card-header">
+                <div>
+                  <h3>Chuva (mm)</h3>
+                  <p class="card-subtitle">10 amostras - comparativo Estação vs Pluviômetro</p>
+                </div>
+                <div class="card-delta success">
+                  <span class="delta-value">&Delta; +0.10 mm</span>
+                  <span class="delta-label">diferença entre médias</span>
+                </div>
+              </div>
+              <div class="card-charts-row">
+                <div class="chart-col-left">
+                  <div class="chart-title">LEITURAS</div>
+                  <div class="canvas-container"><canvas id="chart-line-rain"></canvas></div>
+                </div>
+                <div class="chart-col-right">
+                  <div class="chart-title">MÉDIA</div>
+                  <div class="canvas-container-bar"><canvas id="chart-bar-rain"></canvas></div>
+                </div>
+              </div>
+              <div class="flip-hint">&#8635; clique para ver análise</div>
+            </div>
+            <div class="card-face card-back">
+              <button class="flip-back-btn">&#8592; voltar</button>
+              <div class="card-back-content">
+                <h3>🌧️ Chuva — Metodologia</h3>
+                <ul>
+                  <li>Nivelar a estação em uma superfície plana.</li>
+                  <li>Posicionar o pluviômetro auxiliar ao lado da estação.</li>
+                  <li>Aplicar 17 ml de água lentamente sobre o funil para simular chuva.</li>
+                  <li>Registrar o valor de chuva e os pulsos da báscula.</li>
+                  <li>Repetir o procedimento por 10 ciclos.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5: Umidade Relativa -->
+        <div class="card-flip-wrapper">
+          <div class="dashboard-card flippable" id="card-humidity">
+            <div class="card-face card-front">
+              <div class="card-header">
+                <div>
+                  <h3>Umidade Relativa (%)</h3>
+                  <p class="card-subtitle">9 amostras - comparativo Estação vs Anemômetro</p>
+                </div>
+                <div class="card-delta success">
+                  <span class="delta-value">&Delta; +5.55 %</span>
+                  <span class="delta-label">diferença entre médias</span>
+                </div>
+              </div>
+              <div class="card-charts-row">
+                <div class="chart-col-left">
+                  <div class="chart-title">LEITURAS</div>
+                  <div class="canvas-container"><canvas id="chart-line-humidity"></canvas></div>
+                </div>
+                <div class="chart-col-right">
+                  <div class="chart-title">MÉDIA</div>
+                  <div class="canvas-container-bar"><canvas id="chart-bar-humidity"></canvas></div>
+                </div>
+              </div>
+              <div class="flip-hint">&#8635; clique para ver análise</div>
+            </div>
+            <div class="card-face card-back">
+              <button class="flip-back-btn">&#8592; voltar</button>
+              <div class="card-back-content">
+                <h3>💧 Umidade — Metodologia</h3>
+                <ul>
+                  <li>Nivelar a estação.</li>
+                  <li>Posicionar o equipamento de referência próximo ao sensor de umidade.</li>
+                  <li>Registrar as leituras da estação e do equipamento de referência a cada 30 s.</li>
+                  <li>Repetir até completar 10 medições.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6: Resumo dos Resultados (sem flip) -->
+        <div class="dashboard-card results-card" id="card-results">
+          <div class="card-header">
+            <h3>RESUMO DOS RESULTADOS</h3>
+          </div>
+          <div class="table-container">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Parâmetro</th>
+                  <th>Diferença Média</th>
+                  <th>Avaliação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="param-cell">
+                      <span class="param-icon temp-bmp-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+                      </span>
+                      <span>Temperatura BMP280</span>
+                    </div>
+                  </td>
+                  <td class="diff-val negative">-0.94 °C</td>
+                  <td><span class="badge approved"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Aprovado</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="param-cell">
+                      <span class="param-icon temp-dht-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+                      </span>
+                      <span>Temperatura DHT</span>
+                    </div>
+                  </td>
+                  <td class="diff-val negative">-3.07 °C</td>
+                  <td><span class="badge warning"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>Atenção</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="param-cell">
+                      <span class="param-icon humidity-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                      </span>
+                      <span>Umidade Relativa</span>
+                    </div>
+                  </td>
+                  <td class="diff-val positive">+5.55 %</td>
+                  <td><span class="badge warning"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>Atenção</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="param-cell">
+                      <span class="param-icon wind-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path></svg>
+                      </span>
+                      <span>Velocidade do Vento</span>
+                    </div>
+                  </td>
+                  <td class="diff-val negative">-1.66 km/h</td>
+                  <td><span class="badge approved"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Bom</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="param-cell">
+                      <span class="param-icon rain-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"></path><line x1="8" y1="16" x2="6" y2="22"></line><line x1="12" y1="16" x2="10" y2="22"></line><line x1="16" y1="16" x2="14" y2="22"></line></svg>
+                      </span>
+                      <span>Chuva</span>
+                    </div>
+                  </td>
+                  <td class="diff-val positive">+0.10 mm</td>
+                  <td><span class="badge approved"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>Aprovado</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Footer -->
+      <footer class="dashboard-footer">
+        <p>&Delta; (Diferença Média) = Média da Estação - Média do Instrumento de Referência</p>
+      </footer>
+    </main>
+
+    <!-- VIEW 2: SPREADSHEETS -->
+    <main id="spreadsheets-view" class="view-content">
+      <div class="spreadsheet-explorer">
+        <aside class="spreadsheet-sidebar">
+          <h3>Planilhas Disponíveis</h3>
+          <div class="sheet-tabs-list">
+            <button class="sheet-tab-btn active" id="sheet-btn-temp-set1" onclick="showSheet('temp-set1')">Temperatura - Conjunto 1</button>
+            <button class="sheet-tab-btn" id="sheet-btn-temp-set2" onclick="showSheet('temp-set2')">Temperatura - Conjunto 2</button>
+            <button class="sheet-tab-btn" id="sheet-btn-temp-set3" onclick="showSheet('temp-set3')">Temperatura - Conjunto 3</button>
+            <button class="sheet-tab-btn" id="sheet-btn-humidity-set1" onclick="showSheet('humidity-set1')">Umidade - Conjunto 1</button>
+            <button class="sheet-tab-btn" id="sheet-btn-humidity-set2" onclick="showSheet('humidity-set2')">Umidade - Conjunto 2</button>
+            <button class="sheet-tab-btn" id="sheet-btn-humidity-set3" onclick="showSheet('humidity-set3')">Umidade - Conjunto 3</button>
+            <button class="sheet-tab-btn" id="sheet-btn-wind-set1" onclick="showSheet('wind-set1')">Vento - Conjunto 1</button>
+            <button class="sheet-tab-btn" id="sheet-btn-wind-set2" onclick="showSheet('wind-set2')">Vento - Conjunto 2</button>
+            <button class="sheet-tab-btn" id="sheet-btn-rain-set1" onclick="showSheet('rain-set1')">Chuva - Conjunto 1</button>
+          </div>
+        </aside>
+        <section class="spreadsheet-content">
+          <div class="spreadsheet-card">
+            <div class="spreadsheet-header-bar">
+              <span class="sheet-name" id="current-sheet-title">Temperatura - Conjunto 1</span>
+              <div class="sheet-actions">
+                <span class="excel-tag" id="excel-range-tag">A1:E15</span>
+              </div>
+            </div>
+            <div class="sheet-grid-wrapper">
+              <table class="excel-table" id="excel-data-table"></table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
